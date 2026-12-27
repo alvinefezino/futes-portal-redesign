@@ -1,7 +1,7 @@
 'use client';
 import { useState, type FormEvent } from 'react';
 import { useStudent } from './student';
-import { login } from './session';
+import { login, mobileHint } from './session';
 import Link from 'next/link';
 import { toast } from 'sonner';
 import * as I from './icons';
@@ -59,7 +59,7 @@ const screens: Record<string, () => React.JSX.Element> = {
       try { const error = await login(id, pw); if (error) toast.error(error); }
       finally { setBusy(false); }
     };
-    return <div className="login"><section className="card"><span className="orb"><I.GraduationCap size={36} /></span><h1>FUTES UG EduPortal</h1><p className="note">Demo: 2500000000 or 2500000001, password demo1234</p><form noValidate onSubmit={submit}><label>Matric Number Or JAMB Registration No.<input name="id" autoComplete="username" /></label><label>Password<input name="pw" type="password" autoComplete="current-password" /></label><button className="btn" disabled={busy}>{busy ? 'Signing in' : 'Sign in'}</button></form></section></div>;
+    return <div className="login"><section className="card"><span className="orb"><I.GraduationCap size={36} /></span><h1>FUTES UG EduPortal</h1><p className="note">Demo: 2500000000 or 2500000001, password demo1234</p><form noValidate onSubmit={submit}><label>Matric Number Or JAMB Registration No.<input name="id" autoComplete="username" /></label><label>Password<input name="pw" type="password" autoComplete="current-password" /></label><button className="btn" disabled={busy}>{busy ? 'Signing in' : 'Sign in'}</button></form><p className="note" style={{ marginTop: 12 }}>{mobileHint}</p></section></div>;
   },
 };
 export default screens;

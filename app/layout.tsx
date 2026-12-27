@@ -14,7 +14,13 @@ export const metadata = {
 export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
 export default async function Layout({ children }: { children: ReactNode }) {
-  const student = findStudent((await cookies()).get('student')?.value);
+  let student: ReturnType<typeof findStudent> = null;
+  try {
+    const jar = await cookies();
+    student = findStudent(jar.get('student')?.value);
+  } catch {
+    // Cookie access can fail on some mobile browsers; render as logged out.
+  }
   return (
     <html lang="en">
       <body>
