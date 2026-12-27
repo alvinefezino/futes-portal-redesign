@@ -29,6 +29,15 @@ function Portal({ children }: { children: ReactNode }) {
   const [dark, setDark] = useState(false);
   const [q, setQ] = useState('');
   const [group, setGroup] = useState<string | null>(null);
+  // Persist theme across page reloads
+  useEffect(() => {
+    const stored = localStorage.getItem('theme');
+    if (stored !== null) setDark(stored === 'dark');
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : '';
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  }, [dark]);
   const sheet = useRef<HTMLDialogElement>(null), search = useRef<HTMLDialogElement>(null), y = useRef(0);
   const current = all.find(x => href(x.n) === path);
   const active = current?.g;
@@ -40,7 +49,6 @@ function Portal({ children }: { children: ReactNode }) {
   const switchAccount = async () => { closePopup(); await logout(); };
   const close = () => { sheet.current?.close(); search.current?.close(); };
   useEffect(() => { close(); setGroup(active || null); setQ(''); }, [path]);
-  useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : ''; }, [dark]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); if (!search.current?.open) search.current?.showModal(); } };
     const off = () => toast.error('You are offline', { description: 'Changes will not be sent until you reconnect.' });
