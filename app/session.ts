@@ -13,7 +13,7 @@ export async function login(matric: string, password: string): Promise<string> {
 }
 
 // Client-side hint: if the cookie is blocked, tell the user how to fix it.
-export const mobileHint = 'On iPhone, if you get bounced back to this page after signing in: open Settings > Safari > turn off "Prevent Cross-Site Tracking" and "Block All Cookies", then reopen the site in Safari (not an in-app browser).'
+const mobileHint = 'On iPhone, if you get bounced back to this page after signing in: open Settings > Safari > turn off "Prevent Cross-Site Tracking" and "Block All Cookies", then reopen the site in Safari (not an in-app browser).'
 export async function logout() {
   (await cookies()).delete('student');
   redirect('/login');

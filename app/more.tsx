@@ -1,11 +1,13 @@
 'use client';
 import { useState, type FormEvent } from 'react';
 import { useStudent } from './student';
-import { login, mobileHint } from './session';
+import { login } from './session';
 import Link from 'next/link';
 import { toast } from 'sonner';
 import * as I from './icons';
 import { PdfButton, type Row } from './pdf';
+
+const mobileHint = 'On iPhone, if you get bounced back to this page after signing in: open Settings > Safari > turn off "Prevent Cross-Site Tracking" and "Block All Cookies", then reopen the site in Safari (not an in-app browser).';
 
 type Titles = { title: string; group: string };
 type Field = [name: string, type: string | string[], value?: string];
