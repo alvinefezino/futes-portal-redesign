@@ -1,5 +1,6 @@
 'use client';
 import { createContext, useContext, useState, type ReactNode } from 'react';
+import Image from 'next/image';
 import { User } from './icons';
 import type { Student } from './students';
 
@@ -13,5 +14,5 @@ export function useStudent(): Student {
 export function Photo({ className }: { className: string }) {
   const { photo, name } = useStudent();
   const [failed, setFailed] = useState('');
-  return <span className={'photo ' + className}>{failed === photo ? <User /> : <img src={photo} alt={name} onError={() => setFailed(photo)} />}</span>;
+  return <span className={'photo ' + className}>{failed === photo ? <User /> : <Image src={photo} alt={name} width={40} height={40} onError={() => setFailed(photo)} />}</span>;
 }

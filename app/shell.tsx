@@ -32,6 +32,12 @@ function Portal({ children }: { children: ReactNode }) {
   const sheet = useRef<HTMLDialogElement>(null), search = useRef<HTMLDialogElement>(null), y = useRef(0);
   const current = all.find(x => href(x.n) === path);
   const active = current?.g;
+  const popup = useRef<HTMLDialogElement>(null);
+  let pressTimer: ReturnType<typeof setTimeout> | null = null;
+  const startPress = () => { pressTimer = setTimeout(() => popup.current?.showModal(), 450); };
+  const cancelPress = () => { if (pressTimer) clearTimeout(pressTimer); };
+  const closePopup = () => popup.current?.close();
+  const switchAccount = async () => { closePopup(); await logout(); };
   const close = () => { sheet.current?.close(); search.current?.close(); };
   useEffect(() => { close(); setGroup(active || null); setQ(''); }, [path]);
   useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : ''; }, [dark]);
@@ -55,7 +61,7 @@ function Portal({ children }: { children: ReactNode }) {
         <Link href="/profile-update" className="me"><Photo className="small" /><span><b>{student.short}</b><small>{student.matric} · {student.level} Level</small></span></Link>
       </aside>
       <header className="top">
-        <Photo className="face" />
+        <span onPointerDown={startPress} onPointerUp={cancelPress} onPointerLeave={cancelPress} onPointerCancel={cancelPress} style={{ display: 'inline-grid' }}><Photo className="face" /></span>
         <div className="title"><b>{current?.n ? label(current.n) : 'My Home'}</b><small>{student.session} · {student.semester} Semester</small></div>
         <button className="find" onClick={() => search.current?.showModal()}><I.Search size={18} /><span>Search the portal</span><kbd>Ctrl K</kbd></button>
         <button className="act" popoverTarget="bell" aria-label="Notifications"><I.Bell size={19} /></button>
@@ -78,6 +84,15 @@ function Portal({ children }: { children: ReactNode }) {
       <dialog ref={search} className="palette" onClick={e => e.target === search.current && close()}>
         <label><I.Search size={18} /><input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Search the portal" /></label>
         <div>{found.length ? found.map(x => <Link key={x.n} href={href(x.n)} onClick={close}><x.Icon size={18} /><span>{label(x.n)}<small>{x.g}</small></span></Link>) : <p>No page matches "{q}". Try "fees" or "results".</p>}</div>
+      </dialog>
+      <dialog ref={popup} className="sheet" onClick={e => e.target === popup.current && closePopup()} style={{ maxWidth: 320 }}>
+        <div style={{ display: 'grid', gap: 12, padding: 16, textAlign: 'center' }}>
+          <Photo className="face" />
+          <b>{student.short}</b>
+          <small>{student.matric}</small>
+          <button className="btn" onClick={() => { closePopup(); logout(); }}><I.LogOut size={18} /> Sign out</button>
+          <button className="btn soft" onClick={switchAccount}><I.Repeat size={18} /> Switch account</button>
+        </div>
       </dialog>
       <Toaster position="top-center" richColors />
     </div>
